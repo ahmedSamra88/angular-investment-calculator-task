@@ -1,0 +1,40 @@
+/* You can add global styles to this file, and also import other style files */
+@import "tailwindcss";
+/* container class */
+@theme{
+    /**
+    *define custom color variables
+    */
+    --color-main:oklch(27.7% 0.046 192.524);
+}
+/* @layer base style html element */
+/* @layer components style css class */
+@layer utilities{
+    .container{
+        @apply mx-auto w-5xl ;
+    }
+}
+@layer components{
+    .form-group{
+        @apply flex flex-col items-start;
+    }
+    .form-control{
+        @apply rounded border-gray-500 border p-1 w-100;
+    }
+     .table-default {
+            @apply min-w-full border border-gray-200 text-sm text-left text-gray-700;
+        }
+
+        .table-default thead {
+            @apply bg-gray-100 text-gray-900 uppercase text-xs;
+        }
+
+        .table-default th,
+        .table-default td {
+            @apply px-4 py-3 border-b;
+        }
+
+        .table-default tr {
+            @apply odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition;
+        }
+}

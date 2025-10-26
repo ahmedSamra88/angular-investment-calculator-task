@@ -1,0 +1,30 @@
+<div class="container my-5">
+    @if (annualInvesmentCalculation().length >0) {
+    <table class="table-default">
+        <thead>
+            <tr>
+                <th>year</th>
+                <th>interest</th>
+                <th>valueEndOfYear</th>
+                <th>annualInvestment</th>
+                <th>totalInterest</th>
+                <th>totalAmountInvested</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (data of annualInvesmentCalculation(); track $index) {
+                <tr>
+                    <td>{{data.year}}</td>
+                    <td>{{data.interest}}</td>
+                    <td>{{data.valueEndOfYear | currency}}</td>
+                    <td>{{data.annualInvestment | currency}}</td>
+                    <td>{{data.totalInterest | currency}}</td>
+                    <td>{{data.totalAmountInvested | currency}}</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    }@else {
+        <p class="lead text-center">No Data Calculated !</p>
+    }
+</div>
